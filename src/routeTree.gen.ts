@@ -10,33 +10,80 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AulaExperimentalRouteImport } from './routes/aula-experimental'
+import { Route as EquipeRouteImport } from './routes/equipe'
+import { Route as HorariosRouteImport } from './routes/horarios'
+import { Route as ModalidadesRouteImport } from './routes/modalidades'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AulaExperimentalRoute = AulaExperimentalRouteImport.update({
+  id: '/aula-experimental',
+  path: '/aula-experimental',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EquipeRoute = EquipeRouteImport.update({
+  id: '/equipe',
+  path: '/equipe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HorariosRoute = HorariosRouteImport.update({
+  id: '/horarios',
+  path: '/horarios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModalidadesRoute = ModalidadesRouteImport.update({
+  id: '/modalidades',
+  path: '/modalidades',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aula-experimental': typeof AulaExperimentalRoute
+  '/equipe': typeof EquipeRoute
+  '/horarios': typeof HorariosRoute
+  '/modalidades': typeof ModalidadesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aula-experimental': typeof AulaExperimentalRoute
+  '/equipe': typeof EquipeRoute
+  '/horarios': typeof HorariosRoute
+  '/modalidades': typeof ModalidadesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aula-experimental': typeof AulaExperimentalRoute
+  '/equipe': typeof EquipeRoute
+  '/horarios': typeof HorariosRoute
+  '/modalidades': typeof ModalidadesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/aula-experimental' | '/equipe' | '/horarios' | '/modalidades'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/aula-experimental' | '/equipe' | '/horarios' | '/modalidades'
+  id:
+    | '__root__'
+    | '/'
+    | '/aula-experimental'
+    | '/equipe'
+    | '/horarios'
+    | '/modalidades'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AulaExperimentalRoute: typeof AulaExperimentalRoute
+  EquipeRoute: typeof EquipeRoute
+  HorariosRoute: typeof HorariosRoute
+  ModalidadesRoute: typeof ModalidadesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +95,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aula-experimental': {
+      id: '/aula-experimental'
+      path: '/aula-experimental'
+      fullPath: '/aula-experimental'
+      preLoaderRoute: typeof AulaExperimentalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/equipe': {
+      id: '/equipe'
+      path: '/equipe'
+      fullPath: '/equipe'
+      preLoaderRoute: typeof EquipeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/horarios': {
+      id: '/horarios'
+      path: '/horarios'
+      fullPath: '/horarios'
+      preLoaderRoute: typeof HorariosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/modalidades': {
+      id: '/modalidades'
+      path: '/modalidades'
+      fullPath: '/modalidades'
+      preLoaderRoute: typeof ModalidadesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AulaExperimentalRoute: AulaExperimentalRoute,
+  EquipeRoute: EquipeRoute,
+  HorariosRoute: HorariosRoute,
+  ModalidadesRoute: ModalidadesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
